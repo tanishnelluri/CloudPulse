@@ -12,7 +12,7 @@ The application provides an overview of server health, visualizes CPU, memory, a
 - **Backend Health Check:** https://cloudpulse-backend-8m5f.onrender.com/api/health
 - **GitHub Repository:** https://github.com/tanishnelluri/CloudPulse
 
-- ## Application Screenshots
+## Application Screenshots
 
 ### 1. CloudPulse Dashboard
 ![CloudPulse Dashboard](screenshots/01-CloudPulse-Dashboard.png)
