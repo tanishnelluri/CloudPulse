@@ -12,9 +12,26 @@ import monitoringRoutes from "./routes/monitoringRoutes.js";
 
 const app = express();
 
-app.use(cors({
-  origin: "http://localhost:5173"
-}));
+// Allowed frontend origins
+const allowedOrigins = [
+  "http://localhost:5173",
+  process.env.FRONTEND_URL
+].filter(Boolean);
+
+// CORS configuration
+app.use(
+  cors({
+    origin: (origin, callback) => {
+      // Allow requests without an Origin header
+      // (for example, health checks and server-to-server requests)
+      if (!origin || allowedOrigins.includes(origin)) {
+        return callback(null, true);
+      }
+
+      return callback(new Error("Not allowed by CORS"));
+    }
+  })
+);
 
 app.use(express.json());
 
@@ -33,18 +50,26 @@ app.get("/api/health", (req, res) => {
   });
 });
 
+// Root Route
 app.get("/", (req, res) => {
   res.send("Welcome to CloudPulse API");
 });
 
+// Server Port
 const PORT = process.env.PORT || 5000;
 
+// Start Server
 const startServer = async () => {
-  await connectDB();
+  try {
+    await connectDB();
 
-  app.listen(PORT, () => {
-    console.log(`CloudPulse server running on port ${PORT}`);
-  });
+    app.listen(PORT, () => {
+      console.log(`CloudPulse server running on port ${PORT}`);
+    });
+  } catch (error) {
+    console.error("Failed to start CloudPulse server:", error.message);
+    process.exit(1);
+  }
 };
 
 startServer();
