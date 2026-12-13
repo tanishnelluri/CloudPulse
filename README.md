@@ -12,6 +12,20 @@ The application provides an overview of server health, visualizes CPU, memory, a
 - **Backend Health Check:** https://cloudpulse-backend-8m5f.onrender.com/api/health
 - **GitHub Repository:** https://github.com/tanishnelluri/CloudPulse
 
+- ## Application Screenshots
+
+### 1. CloudPulse Dashboard
+![CloudPulse Dashboard](screenshots/01-CloudPulse-Dashboard.png)
+
+### 2. Resource Usage Analytics
+![Resource Monitoring](screenshots/02-Resource-Monitoring.png)
+
+### 3. Smart Resource Monitoring
+![Smart Monitoring](screenshots/03-Smart-Monitoring.png)
+
+### 4. Incident Management
+![Incident Management](screenshots/04-Incident-Management.png)
+
 ## Features
 
 ### Infrastructure Dashboard
